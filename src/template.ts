@@ -54,6 +54,107 @@ export default `
       const theme = window.theme;
       const initialLocations = window.locations;
       const enableSelection = window.enable_selection;
+      const initialLocation = window.initial_location;
+
+      (function () {
+  var root = typeof globalThis !== "undefined" ? globalThis : window;
+  var named = {"nbsp":"\\u00A0","iexcl":"\\u00A1","cent":"\\u00A2","pound":"\\u00A3","curren":"\\u00A4","yen":"\\u00A5","brvbar":"\\u00A6","sect":"\\u00A7","uml":"\\u00A8","copy":"\\u00A9","ordf":"\\u00AA","laquo":"\\u00AB","not":"\\u00AC","shy":"\\u00AD","reg":"\\u00AE","macr":"\\u00AF","deg":"\\u00B0","plusmn":"\\u00B1","sup2":"\\u00B2","sup3":"\\u00B3","acute":"\\u00B4","micro":"\\u00B5","para":"\\u00B6","middot":"\\u00B7","cedil":"\\u00B8","sup1":"\\u00B9","ordm":"\\u00BA","raquo":"\\u00BB","frac14":"\\u00BC","frac12":"\\u00BD","frac34":"\\u00BE","iquest":"\\u00BF","Agrave":"\\u00C0","Aacute":"\\u00C1","Acirc":"\\u00C2","Atilde":"\\u00C3","Auml":"\\u00C4","Aring":"\\u00C5","AElig":"\\u00C6","Ccedil":"\\u00C7","Egrave":"\\u00C8","Eacute":"\\u00C9","Ecirc":"\\u00CA","Euml":"\\u00CB","Igrave":"\\u00CC","Iacute":"\\u00CD","Icirc":"\\u00CE","Iuml":"\\u00CF","ETH":"\\u00D0","Ntilde":"\\u00D1","Ograve":"\\u00D2","Oacute":"\\u00D3","Ocirc":"\\u00D4","Otilde":"\\u00D5","Ouml":"\\u00D6","times":"\\u00D7","Oslash":"\\u00D8","Ugrave":"\\u00D9","Uacute":"\\u00DA","Ucirc":"\\u00DB","Uuml":"\\u00DC","Yacute":"\\u00DD","THORN":"\\u00DE","szlig":"\\u00DF","agrave":"\\u00E0","aacute":"\\u00E1","acirc":"\\u00E2","atilde":"\\u00E3","auml":"\\u00E4","aring":"\\u00E5","aelig":"\\u00E6","ccedil":"\\u00E7","egrave":"\\u00E8","eacute":"\\u00E9","ecirc":"\\u00EA","euml":"\\u00EB","igrave":"\\u00EC","iacute":"\\u00ED","icirc":"\\u00EE","iuml":"\\u00EF","eth":"\\u00F0","ntilde":"\\u00F1","ograve":"\\u00F2","oacute":"\\u00F3","ocirc":"\\u00F4","otilde":"\\u00F5","ouml":"\\u00F6","divide":"\\u00F7","oslash":"\\u00F8","ugrave":"\\u00F9","uacute":"\\u00FA","ucirc":"\\u00FB","uuml":"\\u00FC","yacute":"\\u00FD","thorn":"\\u00FE","yuml":"\\u00FF","OElig":"\\u0152","oelig":"\\u0153","Scaron":"\\u0160","scaron":"\\u0161","Yuml":"\\u0178","fnof":"\\u0192","circ":"\\u02C6","tilde":"\\u02DC","ensp":"\\u2002","emsp":"\\u2003","thinsp":"\\u2009","zwnj":"\\u200C","zwj":"\\u200D","lrm":"\\u200E","rlm":"\\u200F","ndash":"\\u2013","mdash":"\\u2014","lsquo":"\\u2018","rsquo":"\\u2019","sbquo":"\\u201A","ldquo":"\\u201C","rdquo":"\\u201D","bdquo":"\\u201E","dagger":"\\u2020","Dagger":"\\u2021","bull":"\\u2022","hellip":"\\u2026","permil":"\\u2030","prime":"\\u2032","Prime":"\\u2033","lsaquo":"\\u2039","rsaquo":"\\u203A","euro":"\\u20AC","trade":"\\u2122"};
+
+  function repairXmlEntities(text) {
+    if (!text || text.indexOf("&") === -1) return text;
+    var parts = text.split(/(<!\\[CDATA\\[[\\s\\S]*?\\]\\]>|<!--[\\s\\S]*?-->)/g);
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].slice(0, 9) === "<![CDATA[" || parts[i].slice(0, 4) === "<!--") continue;
+      parts[i] = parts[i].replace(/&(?:#(?:x[0-9a-fA-F]+|\\d+)|[A-Za-z][A-Za-z0-9]+);|&/g, function (match) {
+        if (match === "&") return "&amp;";
+        if (match.charAt(1) === "#") return match;
+        var name = match.slice(1, -1);
+        if (name === "amp" || name === "lt" || name === "gt" || name === "quot" || name === "apos") return match;
+        var ch = named[name];
+        return ch ? ch : "&amp;" + name + ";";
+      });
+    }
+    return parts.join("");
+  }
+
+  function reflowLayoutMarkup(text) {
+    if (!text || text.indexOf("<table") === -1 || text.indexOf('data-pepr="reflow"') !== -1) return text;
+    var wide = /width\\s*=\\s*["'](?:[5-9]\\d\\d|\\d{4,})["']/i.test(text);
+    var wrapped = /rowspan\\s*=\\s*["']5["']/i.test(text);
+    if (!wide && !wrapped) return text;
+    var css = '<style data-pepr="reflow">table,thead,tbody,tfoot,tr,td,th{display:block !important;width:auto !important;max-width:100% !important;height:auto !important;min-width:0 !important;}td,th{white-space:normal !important;overflow-wrap:anywhere !important;}</style>';
+    if (/<\\/head>/i.test(text)) return text.replace(/<\\/head>/i, css + "</head>");
+    return css + text;
+  }
+
+  function resolveSpineTarget(target, hrefs) {
+    if (typeof target !== "string" || !hrefs || !hrefs.length) return target;
+    if (target.indexOf("epubcfi(") === 0) return target;
+    var hash = "";
+    var path = target;
+    var hashAt = path.indexOf("#");
+    if (hashAt >= 0) {
+      hash = path.slice(hashAt);
+      path = path.slice(0, hashAt);
+    }
+    var queryAt = path.indexOf("?");
+    if (queryAt >= 0) path = path.slice(0, queryAt);
+    try { path = decodeURIComponent(path); } catch (err) {}
+    var scheme = path.indexOf("://");
+    if (scheme >= 0) {
+      var slash = path.indexOf("/", scheme + 3);
+      if (slash < 0) return target;
+      path = path.slice(slash);
+    }
+    var parts = path.split("/");
+    var stack = [];
+    for (var i = 0; i < parts.length; i++) {
+      var seg = parts[i];
+      if (!seg || seg === ".") continue;
+      if (seg === "..") { if (stack.length) stack.pop(); continue; }
+      stack.push(seg);
+    }
+    if (!stack.length) return target;
+    var normalized = stack.join("/");
+    var file = stack[stack.length - 1];
+    var exact = "";
+    var suffix = "";
+    var fileHits = [];
+    for (var j = 0; j < hrefs.length; j++) {
+      var raw = hrefs[j];
+      if (!raw) continue;
+      var spineHref = raw.split("#")[0].split("?")[0];
+      var bare = spineHref;
+      try { bare = decodeURIComponent(bare); } catch (err) {}
+      bare = bare.replace(/^\\/+/, "");
+      if (bare === normalized) exact = spineHref;
+      if (normalized.length > bare.length && normalized.slice(-(bare.length + 1)) === "/" + bare) {
+        if (!suffix || bare.length > suffix.length) suffix = spineHref;
+      }
+      if (bare === file || bare.slice(-(file.length + 1)) === "/" + file) fileHits.push(spineHref);
+    }
+    var chosen = exact || suffix;
+    if (!chosen && fileHits.length === 1) chosen = fileHits[0];
+    return chosen ? chosen + hash : target;
+  }
+
+  root.__peprRepairXmlEntities = repairXmlEntities;
+  root.__peprReflowLayoutMarkup = reflowLayoutMarkup;
+  root.__peprResolveSpineTarget = resolveSpineTarget;
+
+  if (typeof DOMParser !== "undefined" && !DOMParser.prototype.__peprPatched) {
+    var parse = DOMParser.prototype.parseFromString;
+    DOMParser.prototype.parseFromString = function (text, type) {
+      if (typeof text === "string" && type && /xml|html/i.test(type)) {
+        try {
+          text = reflowLayoutMarkup(repairXmlEntities(text));
+        } catch (err) {}
+      }
+      return parse.call(this, text, type);
+    };
+    DOMParser.prototype.__peprPatched = true;
+  }
+})();
 
       if (!file) {
         alert('Failed load book');
@@ -78,8 +179,42 @@ export default `
         allowPopups: allowPopups,
         allowScriptedContent: allowScriptedContent
       });
+
+      if (window.__peprResolveSpineTarget) {
+        var peprDisplay = rendition.display.bind(rendition);
+        rendition.display = function (target) {
+          try {
+            if (typeof target === "string" && book.spine && book.spine.spineItems) {
+              var hrefs = [];
+              var items = book.spine.spineItems;
+              for (var si = 0; si < items.length; si++) {
+                if (items[si] && items[si].href) hrefs.push(items[si].href);
+              }
+              target = window.__peprResolveSpineTarget(target, hrefs);
+            }
+          } catch (err) {}
+          return peprDisplay(target);
+        };
+      }
+
      const reactNativeWebview = window.ReactNativeWebView !== undefined && window.ReactNativeWebView!== null ? window.ReactNativeWebView: window;
       reactNativeWebview.postMessage(JSON.stringify({ type: "onStarted" }));
+
+      rendition.hooks.content.register(function (contents) {
+        if (!contents || !contents.on || contents.__peprLinkHook) return;
+        contents.__peprLinkHook = true;
+        contents.on("linkClicked", function () {
+          try {
+            var loc = rendition.currentLocation();
+            var cfi = loc && loc.start && loc.start.cfi;
+            if (!cfi) return;
+            reactNativeWebview.postMessage(JSON.stringify({
+              type: "peprLinkJump",
+              cfi: cfi
+            }));
+          } catch (err) {}
+        });
+      });
 
       function flatten(chapters) {
         return [].concat.apply([], chapters.map((chapter) => [].concat.apply([chapter], flatten(chapter.subitems))));
@@ -94,18 +229,28 @@ export default `
       }
 
       function getChapter(location) {
-          const locationHref = location.start.href
-
-          let match = flatten(book.navigation.toc)
-              .filter((chapter) => {
-                  return book.canonical(chapter.href).includes(locationHref)
-              }, null)
-              .reduce((result, chapter) => {
-                  const locationAfterChapter = ePub.CFI.prototype.compare(location.start.cfi, getCfiFromHref(book, chapter.href)) > 0
-                  return locationAfterChapter ? chapter : result
-              }, null);
-
-          return match;
+          try {
+            var locationHref = location && location.start && location.start.href ? location.start.href : "";
+            if (!locationHref || !book.navigation || !book.navigation.toc) return null;
+            var here = locationHref.split("#")[0].split("?")[0];
+            var chapters = flatten(book.navigation.toc);
+            var hrefs = [];
+            var items = book.spine && book.spine.spineItems ? book.spine.spineItems : [];
+            for (var i = 0; i < items.length; i++) {
+              if (items[i] && items[i].href) hrefs.push(items[i].href);
+            }
+            for (var j = 0; j < chapters.length; j++) {
+              var chapter = chapters[j];
+              if (!chapter || !chapter.href) continue;
+              var target = window.__peprResolveSpineTarget
+                ? window.__peprResolveSpineTarget(chapter.href, hrefs)
+                : chapter.href;
+              if (String(target).split("#")[0].split("?")[0] === here) return chapter;
+            }
+            return null;
+          } catch (err) {
+            return null;
+          }
       };
 
       const makeRangeCfi = (a, b) => {
@@ -176,7 +321,10 @@ export default `
           });
         })
         .then(function () {
-          var displayed = rendition.display();
+          // Prefer saved CFI on first paint — avoids flashing the book start.
+          var displayed = initialLocation
+            ? rendition.display(initialLocation)
+            : rendition.display();
 
           displayed.then(function () {
             var currentLocation = rendition.currentLocation();
@@ -186,7 +334,20 @@ export default `
               totalLocations: book.locations.total,
               currentLocation: currentLocation,
               progress: book.locations.percentageFromCfi(currentLocation.start.cfi),
+              usedInitialLocation: !!initialLocation,
             }));
+          }).catch(function () {
+            // Bad/missing CFI — fall back to start, then RN may retry goToLocation.
+            rendition.display().then(function () {
+              var currentLocation = rendition.currentLocation();
+              reactNativeWebview.postMessage(JSON.stringify({
+                type: "onReady",
+                totalLocations: book.locations.total,
+                currentLocation: currentLocation,
+                progress: book.locations.percentageFromCfi(currentLocation.start.cfi),
+                usedInitialLocation: false,
+              }));
+            });
           });
 
           book

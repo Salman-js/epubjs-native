@@ -7,6 +7,7 @@ import {
   Directions,
   TouchableWithoutFeedback,
 } from 'react-native-gesture-handler';
+import type { ReaderPanEvent } from '../types';
 
 interface Props {
   width?: DimensionValue;
@@ -18,8 +19,16 @@ interface Props {
   onSwipeUp: () => void;
   onSwipeDown: () => void;
   onLongPress: () => void;
+  enableSwipe?: boolean;
+  onPanBegin?: () => void;
+  onPanUpdate?: (event: ReaderPanEvent) => void;
+  onPanEnd?: (event: ReaderPanEvent) => void;
   children: React.ReactNode;
 }
+
+/** Slightly forgiving horizontal page-turn detection (vs strict Fling). */
+const SWIPE_DISTANCE = 36;
+const SWIPE_VELOCITY = 420;
 
 export function GestureHandler({
   width = '100%',
@@ -31,6 +40,10 @@ export function GestureHandler({
   onSwipeUp,
   onSwipeDown,
   onLongPress,
+  enableSwipe = true,
+  onPanBegin,
+  onPanUpdate,
+  onPanEnd,
   children,
 }: Props) {
   const singleTap = Gesture.Tap()
@@ -46,15 +59,73 @@ export function GestureHandler({
 
   const longPress = Gesture.LongPress().runOnJS(true).onStart(onLongPress);
 
-  const swipeLeft = Gesture.Fling()
+  // Pan accepts slower / slightly diagonal swipes; failOffsetY keeps the cone wide.
+  // .enabled(enableSwipe) keeps the native tree stable — swapping wrappers remounts
+  // the WebView and flashes epubjs "Opening".
+  const swipeHorizontal = Gesture.Pan()
+    .enabled(enableSwipe)
     .runOnJS(true)
-    .direction(I18nManager.isRTL ? Directions.RIGHT : Directions.LEFT)
-    .onStart(onSwipeLeft);
-
-  const swipeRight = Gesture.Fling()
-    .runOnJS(true)
-    .direction(I18nManager.isRTL ? Directions.LEFT : Directions.RIGHT)
-    .onStart(onSwipeRight);
+    .activeOffsetX([-10, 10])
+    .failOffsetY([-110, 110])
+    .onBegin(() => {
+      onPanBegin?.();
+    })
+    .onUpdate((e) => {
+      onPanUpdate?.({
+        translationX: e.translationX,
+        translationY: e.translationY,
+        velocityX: e.velocityX,
+        x: e.x,
+        y: e.y,
+        absoluteX: e.absoluteX,
+        absoluteY: e.absoluteY,
+      });
+    })
+    .onEnd((e) => {
+      const { translationX, translationY, velocityX, x, y } = e;
+      onPanEnd?.({
+        translationX,
+        translationY,
+        velocityX,
+        x,
+        y,
+        absoluteX: e.absoluteX,
+        absoluteY: e.absoluteY,
+      });
+      const absX = Math.abs(translationX);
+      const absY = Math.abs(translationY);
+      if (absX < 16 && Math.abs(velocityX) < SWIPE_VELOCITY) return;
+      if (absY > absX * 1.4 && Math.abs(velocityX) < SWIPE_VELOCITY * 1.15) {
+        return;
+      }
+      const toLeft =
+        translationX <= -SWIPE_DISTANCE || velocityX <= -SWIPE_VELOCITY;
+      const toRight =
+        translationX >= SWIPE_DISTANCE || velocityX >= SWIPE_VELOCITY;
+      if (toLeft) {
+        if (I18nManager.isRTL) onSwipeRight();
+        else onSwipeLeft();
+      } else if (toRight) {
+        if (I18nManager.isRTL) onSwipeLeft();
+        else onSwipeRight();
+      }
+    })
+    .onFinalize((e, success) => {
+      // Android often finalizes with success=false after a real pan. Pass through
+      // real translation so the flip UI can still commit; don't force zeros.
+      if (!success) {
+        onPanEnd?.({
+          translationX: e.translationX,
+          translationY: e.translationY,
+          velocityX: e.velocityX,
+          x: e.x,
+          y: e.y,
+          absoluteX: e.absoluteX,
+          absoluteY: e.absoluteY,
+          cancelled: true,
+        });
+      }
+    });
 
   const swipeUp = Gesture.Fling()
     .runOnJS(true)
@@ -85,19 +156,19 @@ export function GestureHandler({
   };
 
   if (Platform.OS === 'ios') {
+    const iosGesture = enableSwipe
+      ? Gesture.Exclusive(
+          swipeHorizontal,
+          swipeUp,
+          swipeDown,
+          longPress,
+          doubleTap,
+          singleTap
+        )
+      : Gesture.Exclusive(longPress, doubleTap, singleTap);
     return (
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <GestureDetector
-          gesture={Gesture.Exclusive(
-            swipeLeft,
-            swipeRight,
-            swipeUp,
-            swipeDown,
-            longPress,
-            doubleTap,
-            singleTap
-          )}
-        >
+        <GestureDetector gesture={iosGesture}>
           <TouchableWithoutFeedback
             style={{ width, height }}
             onPress={() => Platform.OS === 'ios' && handleDoubleTap()}
@@ -109,9 +180,11 @@ export function GestureHandler({
       </GestureHandlerRootView>
     );
   }
+  // Always keep GestureHandlerRootView → GestureDetector → View so toggling
+  // enableSwipe (overlay mode, selection lock) does not remount the WebView.
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <GestureDetector gesture={Gesture.Exclusive(swipeLeft, swipeRight)}>
+      <GestureDetector gesture={swipeHorizontal}>
         <View style={{ width, height }}>{children}</View>
       </GestureDetector>
     </GestureHandlerRootView>
