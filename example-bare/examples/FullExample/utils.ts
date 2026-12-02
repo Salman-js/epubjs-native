@@ -1,4 +1,4 @@
-import { Themes } from '@epubjs-react-native/core';
+import { Themes } from 'pepr-epub';
 
 export const MAX_FONT_SIZE = 32;
 export const MIN_FONT_SIZE = 8;

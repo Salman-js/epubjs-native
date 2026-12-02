@@ -6,7 +6,7 @@ import {
   Reader,
   Themes,
   useReader,
-} from '@epubjs-react-native/core';
+} from 'pepr-epub';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Header } from './Header';

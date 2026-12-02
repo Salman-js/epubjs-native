@@ -3,7 +3,7 @@
 import {
   SearchResult as SearchResultType,
   useReader,
-} from '@epubjs-react-native/core';
+} from 'pepr-epub';
 import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { IconButton, Text } from 'react-native-paper';

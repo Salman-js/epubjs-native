@@ -7,7 +7,7 @@ import {
   Toc,
   Section as SectionType,
   useReader,
-} from '@epubjs-react-native/core';
+} from 'pepr-epub';
 import {
   BottomSheetModal,
   BottomSheetModalProvider,

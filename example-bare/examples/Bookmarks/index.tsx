@@ -1,6 +1,6 @@
 import React from 'react';
 import { useWindowDimensions } from 'react-native';
-import { ReaderProvider, Reader } from '@epubjs-react-native/core';
+import { ReaderProvider, Reader } from 'pepr-epub';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';

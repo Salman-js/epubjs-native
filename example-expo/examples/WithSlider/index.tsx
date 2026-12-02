@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Dimensions, SafeAreaView } from 'react-native';
-import { Reader, ReaderProvider, useReader } from '@epubjs-react-native/core';
+import { Reader, ReaderProvider, useReader } from 'pepr-epub';
 import { useFileSystem } from '@epubjs-react-native/expo-file-system';
 import { Footer } from './Footer';
 

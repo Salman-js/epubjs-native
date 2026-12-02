@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 
-import { Themes, useReader } from '@epubjs-react-native/core';
+import { Themes, useReader } from 'pepr-epub';
 import { IconButton } from 'react-native-paper';
 
 const THEMES = Object.values(Themes);

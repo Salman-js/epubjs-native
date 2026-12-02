@@ -1,15 +1,15 @@
-# epubjs-react-native
+# pepr-epub
 
 A digital book reader in .opf .epub format for react native using epub.js library inside a webview.
 
 ## Installation
 
 ```sh
-npm install @epubjs-react-native/core
+npm install pepr-epub
 ```
 
 ```sh
-yarn add @epubjs-react-native/core
+yarn add pepr-epub
 ```
 
 follow these steps below based on the type of project you want to apply this library:
@@ -52,7 +52,7 @@ Wrap your root component in ReaderProvider. If you have a vanilla React Native p
 ```tsx
 import * as React from 'react';
 import { AppRegistry } from 'react-native';
-import { ReaderProvider } from '@epubjs-react-native/core';
+import { ReaderProvider } from 'pepr-epub';
 import { name as appName } from './app.json';
 import App from './src/App';
 
@@ -76,7 +76,7 @@ After the above step you can initialize the reader as follows:
 import * as React from 'react';
 
 import { SafeAreaView } from 'react-native';
-import { Reader, useReader } from '@epubjs-react-native/core';
+import { Reader, useReader } from 'pepr-epub';
 // import { useFileSystem } from '@epubjs-react-native/file-system'; // for Bare React Native project
 // import { useFileSystem } from '@epubjs-react-native/expo-file-system'; // for Expo project
 

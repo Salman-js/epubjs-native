@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { SafeAreaView } from 'react-native';
-import { Reader, ReaderProvider } from '@epubjs-react-native/core';
+import { Reader, ReaderProvider } from 'pepr-epub';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 
 export function Spreads() {
