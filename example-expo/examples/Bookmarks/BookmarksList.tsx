@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React, { forwardRef, useEffect, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import { Bookmark, useReader } from 'pepr-epub';
+import { Bookmark, useReader } from '@epubjs-native/core';
 import {
   BottomSheetModal,
   BottomSheetModalProvider,

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React from 'react';
 import { useWindowDimensions, StyleSheet } from 'react-native';
-import { ReaderProvider, Reader, useReader } from 'pepr-epub';
+import { ReaderProvider, Reader, useReader } from '@epubjs-native/core';
 import { useFileSystem } from '@epubjs-react-native/expo-file-system';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';

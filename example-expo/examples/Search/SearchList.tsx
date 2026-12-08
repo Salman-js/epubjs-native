@@ -6,7 +6,7 @@ import { ActivityIndicator, View, StyleSheet } from 'react-native';
 import {
   SearchResult as SearchResultType,
   useReader,
-} from 'pepr-epub';
+} from '@epubjs-native/core';
 import {
   BottomSheetModal,
   BottomSheetModalProvider,

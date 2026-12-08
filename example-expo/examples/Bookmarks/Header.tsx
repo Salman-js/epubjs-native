@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 
-import { useReader } from 'pepr-epub';
+import { useReader } from '@epubjs-native/core';
 import { IconButton } from 'react-native-paper';
 
 interface Props {

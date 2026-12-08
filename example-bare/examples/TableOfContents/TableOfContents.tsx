@@ -7,7 +7,7 @@ import {
   Toc,
   Section as SectionType,
   useReader,
-} from 'pepr-epub';
+} from '@epubjs-native/core';
 import {
   BottomSheetModal,
   BottomSheetModalProvider,
