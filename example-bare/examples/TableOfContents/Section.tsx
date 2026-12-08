@@ -1,6 +1,6 @@
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable @typescript-eslint/no-use-before-define */
-import { Section as SectionType, useReader } from 'pepr-epub';
+import { Section as SectionType, useReader } from '@epubjs-native/core';
 import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { IconButton, MD3Colors, Text } from 'react-native-paper';

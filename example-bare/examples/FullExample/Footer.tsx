@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { useReader } from 'pepr-epub';
+import { useReader } from '@epubjs-native/core';
 import { Text } from 'react-native-paper';
 import { contrast } from './utils';
 

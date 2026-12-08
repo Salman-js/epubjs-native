@@ -2,7 +2,7 @@
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React, { useEffect } from 'react';
-import { Annotation, useReader } from 'pepr-epub';
+import { Annotation, useReader } from '@epubjs-native/core';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { contrast } from '../FullExample/utils';

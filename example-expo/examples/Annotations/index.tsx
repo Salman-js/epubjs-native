@@ -5,7 +5,7 @@ import {
   Reader,
   ReaderProvider,
   useReader,
-} from 'pepr-epub';
+} from '@epubjs-native/core';
 import { useFileSystem } from '@epubjs-react-native/expo-file-system';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';

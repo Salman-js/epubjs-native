@@ -8,7 +8,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Reader, ReaderProvider } from 'pepr-epub';
+import { Reader, ReaderProvider } from '@epubjs-native/core';
 import { useFileSystem } from '@epubjs-react-native/expo-file-system';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import base64 from './base64';

@@ -73,11 +73,11 @@ body:
       options:
         - label: I looked for a solution to my problem in other open and resolved issues
           required: true
-        - label: I checked the [examples](https://github.com/victorsoares96/epubjs-react-native/blob/master/docs/EXAMPLES.md) provided solve my problem
+        - label: I checked the [examples](https://github.com/Salman-js/epubjs-native/blob/main/docs/EXAMPLES.md) provided solve my problem
           required: true
         - label: I have verified that my problem is not caused by a third-party library
           required: true
-        - label: I cloned the project environment [examples](https://github.com/victorsoares96/epubjs-react-native/tree/master/example-bare) and still the problem persists
+        - label: I cloned the project environment [examples](https://github.com/Salman-js/epubjs-native/tree/main/example-bare) and still the problem persists
           required: true
-        - label: I'm using the latest available version of the library and its [complements](https://www.npmjs.com/package/@epubjs-react-native/file-system)
+        - label: I'm using the latest available version of `@epubjs-native/core` and its file-system helpers (`@epubjs-react-native/file-system` or `@epubjs-react-native/expo-file-system`)
           required: true
