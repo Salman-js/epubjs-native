@@ -135,9 +135,13 @@ export default function App() {
 | `width`                      | `number` `string`      | The width of the ePub Rendition. Optional.                   |
 | `height`                     | `number` `string`      | The height of the ePub Rendition. Optional.                  |
 | `fileSystem`                 | `function`    | A function that returns a `FileSystem` object. Required.     |
-| `initialLocation`            | `ePubCfi`     | Can be an ePubCfi or chapter url. Optional.                  |
+| `initialLocation`            | `ePubCfi`     | Can be an ePubCfi or chapter url. Optional. Opens at this location on first paint to avoid a resume flash. |
 | `enableSwipe`                | `boolean`     | Enable swipe actions. Default is `true`.                     |
+| `swipeNavigates`             | `boolean`     | When `false`, pan gestures still fire `onPan*` but do not call goNext/goPrevious. Default is `true`. |
 | `enableSelection`            | `boolean`     | Enable text selection feature on the book. Default is `true`.|
+| `onPanBegin`                 | `function`    | Called when a horizontal pan begins. Optional.               |
+| `onPanUpdate`                | `function`    | Called during a horizontal pan with translation/velocity. Optional. |
+| `onPanEnd`                   | `function`    | Called when a horizontal pan ends or is cancelled. Optional. |
 | `onSwipeLeft`                | `function`    | Called when swipe left gesture is detected. Optional.        |
 | `onSwipeRight`               | `function`    | Called when swipe right gesture is detected. Optional.       |
 | `renderLoadingFileComponent` | `JSX.Element` | Render when the book is loading. Optional.                   |

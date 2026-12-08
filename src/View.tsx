@@ -49,10 +49,14 @@ export function View({
   initialLocation,
   enableSelection = false,
   enableSwipe = true,
+  swipeNavigates = true,
   onSwipeLeft = () => {},
   onSwipeRight = () => {},
   onSwipeUp = () => {},
   onSwipeDown = () => {},
+  onPanBegin,
+  onPanUpdate,
+  onPanEnd,
   defaultTheme = initialTheme,
   renderOpeningBookComponent = () => (
     <OpeningBook
@@ -190,7 +194,8 @@ export function View({
     }
 
     if (type === 'onReady') {
-      const { totalLocations, currentLocation, progress } = parsedEvent;
+      const { totalLocations, currentLocation, progress, usedInitialLocation } =
+        parsedEvent;
       if (!waitForLocationsReady) {
         setIsRendering(false);
       }
@@ -199,7 +204,8 @@ export function View({
         setInitialAnnotations(initialAnnotations);
       }
 
-      if (initialLocation) {
+      // Skip jump if WebView already displayed at initialLocation (avoids resume flash).
+      if (initialLocation && !usedInitialLocation) {
         goToLocation(initialLocation);
       }
 
@@ -240,9 +246,13 @@ export function View({
       handleChangeIsBookmarked(bookmarks, currentLocation);
       setIsSelectionMenuVisible(false);
 
-      if (currentLocation.atStart) setAtStart(true);
-      else if (currentLocation.atEnd) setAtEnd(true);
-      else {
+      if (currentLocation.atStart) {
+        setAtStart(true);
+        setAtEnd(false);
+      } else if (currentLocation.atEnd) {
+        setAtEnd(true);
+        setAtStart(false);
+      } else {
         setAtStart(false);
         setAtEnd(false);
       }
@@ -316,12 +326,14 @@ export function View({
 
     if (type === 'onBeginning') {
       setAtStart(true);
+      setAtEnd(false);
 
       return onBeginning();
     }
 
     if (type === 'onFinish') {
       setAtEnd(true);
+      setAtStart(false);
 
       return onFinish();
     }
@@ -487,6 +499,10 @@ export function View({
       <GestureHandler
         width={width}
         height={height}
+        enableSwipe={enableSwipe}
+        onPanBegin={onPanBegin}
+        onPanUpdate={onPanUpdate}
+        onPanEnd={onPanEnd}
         onSingleTap={() => {
           onPress();
           onSingleTap();
@@ -497,7 +513,7 @@ export function View({
         }}
         onLongPress={onLongPress}
         onSwipeLeft={() => {
-          if (enableSwipe) {
+          if (enableSwipe && swipeNavigates) {
             goNext({
               keepScrollOffset: keepScrollOffsetOnLocationChange,
             });
@@ -505,7 +521,7 @@ export function View({
           }
         }}
         onSwipeRight={() => {
-          if (enableSwipe) {
+          if (enableSwipe && swipeNavigates) {
             goPrevious({
               keepScrollOffset: keepScrollOffsetOnLocationChange,
             });

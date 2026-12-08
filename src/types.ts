@@ -194,6 +194,17 @@ type FileSystem = {
   }>;
 };
 
+export type ReaderPanEvent = {
+  translationX: number;
+  translationY: number;
+  velocityX: number;
+  x: number;
+  y: number;
+  absoluteX: number;
+  absoluteY: number;
+  cancelled?: boolean;
+};
+
 export interface ReaderProps {
   /**
    * Can be a `base64`, `epub`, `opf` or `binary`.
@@ -351,6 +362,24 @@ export interface ReaderProps {
    * Default is `true`
    */
   enableSwipe?: boolean;
+  /**
+   * When false, pan gestures still run but goNext/goPrevious are not called
+   * (use with an external page-turn UI driven by onPan*).
+   * Default is `true`
+   */
+  swipeNavigates?: boolean;
+  /**
+   * Called when a horizontal pan begins (page-turn gesture).
+   */
+  onPanBegin?: () => void;
+  /**
+   * Called during a horizontal pan (page-turn gesture).
+   */
+  onPanUpdate?: (event: ReaderPanEvent) => void;
+  /**
+   * Called when a horizontal pan ends or is cancelled.
+   */
+  onPanEnd?: (event: ReaderPanEvent) => void;
   /**
    * Called when swipe left gesture is detected
    * @returns {void} void
