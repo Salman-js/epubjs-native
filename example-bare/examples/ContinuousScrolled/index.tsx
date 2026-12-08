@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Dimensions, SafeAreaView } from 'react-native';
-import { Reader, ReaderProvider } from '@epubjs-native/core';
+import { Reader, ReaderProvider } from 'epubjs-native';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 
 export function ContinuousScrolled() {

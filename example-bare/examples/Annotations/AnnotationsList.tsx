@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React, { forwardRef } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { useReader, Annotation } from '@epubjs-native/core';
+import { useReader, Annotation } from 'epubjs-native';
 import {
   BottomSheetFlatList,
   BottomSheetModal,

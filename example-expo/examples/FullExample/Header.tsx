@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 
-import { useReader } from '@epubjs-native/core';
+import { useReader } from 'epubjs-native';
 import { IconButton, MD3Colors } from 'react-native-paper';
 import { MAX_FONT_SIZE, MIN_FONT_SIZE } from './utils';
 

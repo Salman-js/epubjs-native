@@ -1,5 +1,5 @@
 {
-  "name": "@epubjs-native/core",
+  "name": "epubjs-native",
   "version": "1.0.0",
   "description": "EPUB reader component for React Native and Expo, powered by epub.js in a WebView.",
   "main": "lib/commonjs/index",
@@ -26,7 +26,7 @@
     "release": "yarn build && npm publish",
     "release:beta": "yarn build && npm publish --tag beta",
     "release:alpha": "yarn build && npm publish --tag alpha",
-    "release-local": "yarn build && npm link && echo [FINISH]: Run \"npm link @epubjs-native/core\" to link the package to your project",
+    "release-local": "yarn build && npm link && echo [FINISH]: Run \"npm link epubjs-native\" to link the package to your project",
     "release-to-examples": "yarn build && node ./scripts/release-to-examples.js",
     "example-bare": "yarn --cwd example-bare",
     "example-expo": "yarn --cwd example-expo",

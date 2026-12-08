@@ -9,8 +9,7 @@ const lib = path.resolve(__dirname, '../lib');
     '..',
     example,
     'node_modules',
-    '@epubjs-native',
-    'core',
+    'epubjs-native',
     'lib'
   );
   fs.rmSync(libInExample, { recursive: true });

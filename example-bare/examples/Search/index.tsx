@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useWindowDimensions } from 'react-native';
-import { Reader, ReaderProvider } from '@epubjs-native/core';
+import { Reader, ReaderProvider } from 'epubjs-native';
 import { useFileSystem } from '@epubjs-react-native/file-system';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
