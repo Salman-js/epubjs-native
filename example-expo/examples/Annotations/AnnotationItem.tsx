@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React from 'react';
 import { BottomSheetView, TouchableOpacity } from '@gorhom/bottom-sheet';
-import { Annotation, useReader } from '@epubjs-native/core';
+import { Annotation, useReader } from 'epubjs-native';
 import { StyleSheet, View } from 'react-native';
 import { IconButton, MD3Colors, Text } from 'react-native-paper';
 import { contrast } from '../FullExample/utils';

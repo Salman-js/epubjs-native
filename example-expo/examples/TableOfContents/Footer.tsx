@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { useReader } from '@epubjs-native/core';
+import { useReader } from 'epubjs-native';
 
 export function Footer() {
   const { section, theme } = useReader();

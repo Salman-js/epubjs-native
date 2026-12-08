@@ -79,5 +79,5 @@ body:
           required: true
         - label: I cloned the project environment [examples](https://github.com/Salman-js/epubjs-native/tree/main/example-bare) and still the problem persists
           required: true
-        - label: I'm using the latest available version of `@epubjs-native/core` and its file-system helpers (`@epubjs-react-native/file-system` or `@epubjs-react-native/expo-file-system`)
+        - label: I'm using the latest available version of `epubjs-native` and its file-system helpers (`@epubjs-react-native/file-system` or `@epubjs-react-native/expo-file-system`)
           required: true

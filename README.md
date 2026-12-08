@@ -1,4 +1,4 @@
-# @epubjs-native/core
+# epubjs-native
 
 EPUB reader component for React Native and Expo. It renders books with [epub.js](https://github.com/futurepress/epub.js/) inside a WebView, and exposes a React Native API for navigation, themes, search, annotations, and bookmarks.
 
@@ -11,11 +11,11 @@ This package is based on [`victorsoares96/epubjs-react-native`](https://github.c
 ## Installation
 
 ```sh
-npm i @epubjs-native/core
+npm i epubjs-native
 ```
 
 ```sh
-yarn add @epubjs-native/core
+yarn add epubjs-native
 ```
 
 Peer dependencies (required):
@@ -58,7 +58,7 @@ Wrap your app (or the reader screen tree) in `ReaderProvider`. Without it, `useR
 ```tsx
 import * as React from 'react';
 import { AppRegistry } from 'react-native';
-import { ReaderProvider } from '@epubjs-native/core';
+import { ReaderProvider } from 'epubjs-native';
 import { name as appName } from './app.json';
 import App from './src/App';
 
@@ -78,7 +78,7 @@ Then render a book:
 ```tsx
 import * as React from 'react';
 import { SafeAreaView } from 'react-native';
-import { Reader, useReader } from '@epubjs-native/core';
+import { Reader, useReader } from 'epubjs-native';
 // import { useFileSystem } from '@epubjs-react-native/file-system'; // Bare React Native
 // import { useFileSystem } from '@epubjs-react-native/expo-file-system'; // Expo
 
